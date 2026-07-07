@@ -6,6 +6,10 @@ const path = require("node:path");
 
 const skillName = "project-bug-hunter";
 const root = path.resolve(__dirname, "..");
+const packageFiles = [
+  ["SKILL.md", path.join(root, "SKILL.md")],
+  ["agents/openai.yaml", path.join(root, "agents", "openai.yaml")]
+];
 
 function usage() {
   console.log(`project-bug-hunter
@@ -61,17 +65,42 @@ function copyFile(source, destination) {
   fs.copyFileSync(source, destination);
 }
 
+function assertPackageFiles() {
+  for (const [label, file] of packageFiles) {
+    if (!fs.existsSync(file)) {
+      throw new Error(`Missing package file: ${label}`);
+    }
+  }
+}
+
+function copySkill(destination) {
+  for (const [label, source] of packageFiles) {
+    copyFile(source, path.join(destination, label));
+  }
+}
+
 function install(options) {
+  assertPackageFiles();
+
   const target = path.join(options.dir, skillName);
   if (fs.existsSync(target)) {
     if (!options.force) {
       throw new Error(`${target} already exists. Re-run with --force to replace it.`);
     }
-    fs.rmSync(target, { recursive: true, force: true });
   }
 
-  copyFile(path.join(root, "SKILL.md"), path.join(target, "SKILL.md"));
-  copyFile(path.join(root, "agents", "openai.yaml"), path.join(target, "agents", "openai.yaml"));
+  fs.mkdirSync(options.dir, { recursive: true });
+  const staging = fs.mkdtempSync(path.join(options.dir, `.${skillName}-`));
+  try {
+    copySkill(staging);
+    if (fs.existsSync(target)) {
+      fs.rmSync(target, { recursive: true, force: true });
+    }
+    fs.renameSync(staging, target);
+  } catch (error) {
+    fs.rmSync(staging, { recursive: true, force: true });
+    throw error;
+  }
 
   console.log(`Installed ${skillName} to ${target}`);
 }

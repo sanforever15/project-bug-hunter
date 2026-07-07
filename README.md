@@ -27,10 +27,16 @@
 
 ### 推荐：npx 安装
 
-安装到默认 Codex skills 目录：
+发布到 npm 后，可以直接安装到默认 Codex skills 目录：
 
 ```bash
 npx project-bug-hunter install
+```
+
+如果 npm 包尚未发布，或想直接使用 GitHub 上的最新版本：
+
+```bash
+npx github:sanforever15/project-bug-hunter install
 ```
 
 检查安装状态：
@@ -163,10 +169,16 @@ Skill is valid!
 
 ```text
 project-bug-hunter/
-  README.md
-  SKILL.md
+  bin/
+    project-bug-hunter.js
   agents/
     openai.yaml
+  test/
+    cli.test.js
+  LICENSE
+  package.json
+  README.md
+  SKILL.md
 ```
 
 ## 许可证

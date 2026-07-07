@@ -1,6 +1,6 @@
 {
   "name": "project-bug-hunter",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "A Codex skill for evidence-driven project bug hunting, fixing, verification, and review.",
   "license": "MIT",
   "author": "sanforever15",
@@ -24,7 +24,10 @@
     "LICENSE"
   ],
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "prepublishOnly": "npm test",
+    "release:patch": "npm version patch && git push && git push --tags",
+    "release:minor": "npm version minor && git push && git push --tags"
   },
   "engines": {
     "node": ">=18"
