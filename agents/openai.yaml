@@ -1,4 +1,4 @@
 interface:
-  display_name: "项目 BUG 检查与修复"
-  short_description: "跨 Agent 的项目缺陷扫描、根因定位、修复、验证与测试价值复审流程。"
-  default_prompt: "Use $project-bug-hunter to 检查当前项目的 BUG 和回归风险；若存在多个模块，先让我选择全局或指定模块范围，遇到取舍点先让我选择，再修复已确认问题并完成验证和复审。"
+  display_name: "Project Bug Hunter"
+  short_description: "Evidence-driven project bug scanning, root-cause analysis, fixes, verification, and post-fix review."
+  default_prompt: "Use $project-bug-hunter to inspect the current project for bugs and regression risks. If the project has multiple modules, ask me to choose global scope or specific modules first. Present decision points before making trade-off-heavy changes, then fix confirmed issues and complete verification and review."

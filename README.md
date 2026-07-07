@@ -25,7 +25,54 @@
 
 ## 安装方式
 
-### 安装到 Codex
+### 推荐：npx 安装
+
+安装到默认 Codex skills 目录：
+
+```bash
+npx project-bug-hunter install
+```
+
+检查安装状态：
+
+```bash
+npx project-bug-hunter doctor
+```
+
+如果已经安装过，需要覆盖旧版本：
+
+```bash
+npx project-bug-hunter install --force
+```
+
+安装到自定义 skills 目录：
+
+```bash
+npx project-bug-hunter install --dir /path/to/skills
+```
+
+默认安装位置：
+
+- 如果设置了 `CODEX_HOME`，安装到 `$CODEX_HOME/skills/project-bug-hunter`。
+- 否则安装到 `~/.codex/skills/project-bug-hunter`。
+
+Windows PowerShell 也可以直接使用：
+
+```powershell
+npx project-bug-hunter install
+```
+
+### 全局 npm 安装
+
+如果你想长期使用这个命令，可以全局安装：
+
+```bash
+npm install -g project-bug-hunter
+project-bug-hunter install
+project-bug-hunter doctor
+```
+
+### 从 GitHub 手动安装
 
 将本仓库克隆到 Codex 的 skills 目录下：
 
@@ -47,7 +94,7 @@ git clone https://github.com/sanforever15/project-bug-hunter.git "$CODEX_HOME/sk
 
 安装后重新打开 Codex 会话，或让 Agent 重新加载 skills。
 
-### 手动安装
+### 复制目录安装
 
 也可以手动复制目录，确保目标结构如下：
 
@@ -92,7 +139,13 @@ Use $project-bug-hunter in discover-only mode to 扫描当前项目的高风险 
 
 ## 校验
 
-如果你安装了 Codex 官方的 `skill-creator` 工具，可以运行 quick validate 检查 skill 基本格式。
+检查 npm CLI：
+
+```bash
+npm test
+```
+
+如果你安装了 Codex 官方的 `skill-creator` 工具，也可以运行 quick validate 检查 skill 基本格式。
 
 Windows 中文环境建议开启 UTF-8 模式：
 

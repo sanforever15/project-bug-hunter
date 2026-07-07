@@ -1,0 +1,39 @@
+{
+  "name": "project-bug-hunter",
+  "version": "0.1.0",
+  "description": "A Codex skill for evidence-driven project bug hunting, fixing, verification, and review.",
+  "license": "MIT",
+  "author": "sanforever15",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sanforever15/project-bug-hunter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sanforever15/project-bug-hunter/issues"
+  },
+  "homepage": "https://github.com/sanforever15/project-bug-hunter#readme",
+  "type": "commonjs",
+  "bin": {
+    "project-bug-hunter": "./bin/project-bug-hunter.js"
+  },
+  "files": [
+    "SKILL.md",
+    "agents/openai.yaml",
+    "bin/project-bug-hunter.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "codex",
+    "skill",
+    "bug",
+    "debugging",
+    "agent"
+  ]
+}
